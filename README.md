@@ -14,22 +14,25 @@
 
 ```text
 rm-armor-detector/
-├── data/                      # 测试图片与视频
-├── docs/                      # 文档与截图等
-├── weights/                   # YOLO 模型权重
-├── outputs/                   # 统一的结果输出目录 (cv / yolo / hybrid)
-├── src/                       # 核心算法库
-│   ├── config.py              # 【全局配置】路径、HSV阈值、几何比例
-│   ├── detector.py            # 传统 CV：灯条粗筛
-│   ├── geometry.py            # 传统 CV：自适应比例配对
-│   ├── utils.py               # 传统 CV：可视化绘制
-│   ├── yolo_detector.py       # YOLO：推理与画图封装
-│   └── hybrid_core.py         # 混合架构：级联融合逻辑
-├── scripts/                   # 入口调度层
-│   ├── run_image.py           # 纯传统 CV：跑单图
-│   ├── run_video.py           # 纯传统 CV：跑视频/摄像头
-│   ├── run_yolo.py            # 纯 YOLO：跑单图/视频
-│   └── run_hybrid.py          # 终极融合：YOLO + 传统 CV
+├── data/                         # 测试图片与视频
+├── docs/                         # 文档与截图等
+├── weights/                      # YOLO 模型权重
+├── outputs/                      # 统一的结果输出目录（cv / yolo / hybrid）
+├── src/                          # 核心算法库
+│   ├── __init__.py
+│   ├── config.py                 # 【全局配置】路径、HSV阈值、几何比例
+│   ├── base_runner.py            # 【编排基类】输入分流 + 逐帧处理 + 保存 + 显示
+│   ├── cv_runner.py              #   传统 CV：图片/视频运行器（DetectionRunner）
+│   ├── yolo_runner.py            #   纯 YOLO：运行器（YoloRunner）
+│   ├── hybrid_runner.py          #   融合：YOLO + 传统 CV 运行器（HybridRunner）
+│   ├── detector.py               # 传统 CV：灯条粗筛
+│   ├── geometry.py               # 传统 CV：自适应比例配对
+│   └── utils.py                  # 综合 cv + yolo 绘制 / 颜色判定工具
+├── scripts/                      # 入口调度层
+│   ├── run_image.py              #   纯传统 CV：跑单图
+│   ├── run_video.py              #   纯传统 CV：跑视频/摄像头
+│   ├── run_yolo.py               #   纯 YOLO：跑单图/视频
+│   └── run_hybrid.py             #   终极融合：YOLO + 传统 CV
 ├── .gitignore
 ├── README.md
 └── requirements.txt

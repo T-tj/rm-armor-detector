@@ -1,7 +1,7 @@
 import os
 
 # ================= 路径配置区 =================
-# 动态获取项目的根目录 (即 src 的上一级)
+# 动态获取项目的根目录 (src 的上一级)
 # __file__ 是 config.py 的路径，dirname 两次就回到了项目根目录
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -34,7 +34,7 @@ UPPER_BLUE = (124, 255, 255)
 KERNEL_CLOSE_SIZE = (5,15)
 KERNEL_OPEN_SIZE = (7,7)
 
-# ================== 灯条过滤 (放宽初筛) ==================
+# ================== 灯条几何过滤（detector） ==================
 MIN_AREA = 70       # 下调面积，包容远处的灯条（如果在视频流里杂点太多，可以调回 200）
 MIN_RATIO = 1.5     # 下调宽高比，包容光晕胖灯条
 MAX_RATIO = 7.0
